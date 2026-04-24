@@ -18,11 +18,17 @@ To use a different LLM provider, follow these steps:
 """
 
 """Default Models"""
-from dotenv import load_dotenv
-load_dotenv(dotenv_path="../../.env", override=True)
-from langchain.chat_models import init_chat_model
+# from dotenv import load_dotenv
+# load_dotenv(dotenv_path="../../.env", override=True)
+# from langchain.chat_models import init_chat_model
 
-model = init_chat_model("openai:gpt-4.1-mini")
+# model = init_chat_model("openai:gpt-4.1-mini")
+from langchain_ollama import ChatOllama
+
+model = ChatOllama(
+    model="qwen3:4b-instruct-2507-q4_K_M",
+    temperature=0,
+)
 
 # Use Anthropic instead of OpenAI
 # model = init_chat_model("anthropic:claude-haiku-4-5")
